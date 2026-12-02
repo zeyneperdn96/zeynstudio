@@ -7,7 +7,7 @@ Bu dosya, ZeynStudio XP projesinde yapılan tüm değişiklikleri kronolojik ola
 ## 📅 2 Aralık 2026 - Kartvizit QR sayfası (`/connect/`)
 
 - **Değişiklik**: `connect/index.html` eklendi: kartvizitteki QR'ın açtığı tek sayfalık, mobil öncelikli bağlantılar ekranı (Connect.exe XP penceresi, kartla aynı piksel bilgisayar, Jersey 10 + Nunito).
-- **Butonlar**: Portfolyo (zeynstudio.com), LinkedIn (in/zynprdn), Instagram (@zeynstudio), e-posta (mailto), "Save my contact" (tarayıcıda üretilen .vcf).
+- **Butonlar**: Portfolyo (zeynstudio.com), LinkedIn (in/zynprdn), Instagram (@hammurabla), e-posta (mailto), "Save my contact" (tarayıcıda üretilen .vcf).
 - **Bilinçli olarak eklenmedi**: CV indirme (`assets/resume.pdf` diskte yok), "AI & Creative Projects" / "Games & Interactive" (sitede pencereyi doğrudan açan link yok). Eklenince buraya buton konur.
 - **Not**: Ana siteye dokunulmadı, siteden bu sayfaya link yok. QR adresi: `https://zeynstudio.com/connect/`.
 
