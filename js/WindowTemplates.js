@@ -45,6 +45,23 @@ const WindowTemplates = {
     `,
 
     // Zeyn Cinema - AI films (js/ZeynCinema.js, js/CinemaData.js, css/zeyn-cinema.css)
+    // Wrapped.exe — ZEYN WRAPPED '26 inside the OS (auto-opens in December, see js/main.js)
+    wrapped: () => `
+        <div class="window-titlebar">
+            <span class="window-title"><img class="zc-title-icon" src="wrapped/assets/wrapped-icon.svg" alt="" style="image-rendering:pixelated">Wrapped.exe \u00b7 ZEYN WRAPPED \u201926</span>
+            <span class="wr-count" aria-live="polite"></span>
+            <div class="window-controls">
+                <button class="win-btn win-minimize" data-action="minimize">_</button>
+                <button class="win-btn win-maximize" data-action="maximize">\u25a1</button>
+                <button class="win-btn win-close" data-action="close">\u00d7</button>
+            </div>
+        </div>
+        <div class="window-content" style="padding:0;overflow:hidden;display:flex;flex-direction:column;flex:1;background:#0b0b20">
+            <iframe data-src="wrapped/?embed=1" title="ZEYN WRAPPED \u201926" allow="autoplay; fullscreen" style="flex:1;width:100%;height:100%;border:0;background:#0b0b20"></iframe>
+            <div class="wr-bar"><a href="wrapped/" target="_blank" rel="noopener">Open full screen \u2197</a></div>
+        </div>
+    `,
+
     cinema: () => `
         <div class="window-titlebar">
             <span class="window-title"><img class="zc-title-icon" src="assets/icons/icon-cinema.svg" alt="">Zeyn Cinema — AI Films &amp; Creative Projects</span>

@@ -17,17 +17,18 @@ let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : fail++; console.log(
   await p.waitForTimeout(2500);
   ok(await p.evaluate(() => window.windowManager.windows.has('cinema')), '?open=cinema opens Zeyn Cinema after login');
   await p.evaluate(() => window.windowManager.closeWindow('cinema')); await p.waitForTimeout(500);
-  const icon = await p.$('.desktop-icon[data-href="wrapped/"]');
+  const icon = await p.$('.desktop-icon[data-window="wrapped"]');
   ok(!!icon && await icon.isVisible(), 'Wrapped.exe icon visible on desktop');
-  ok(await p.$eval('.desktop-icon[data-href="wrapped/"] img', i => i.naturalWidth > 0), 'Wrapped.exe icon image loads');
-  const [tab] = await Promise.all([ctx.waitForEvent('page'), icon.dblclick()]);
-  await tab.waitForLoadState('domcontentloaded');
-  ok(tab.url().endsWith('/wrapped/') || tab.url().includes('/wrapped/#'), 'icon opens /wrapped/ in a new tab: ' + tab.url());
-  await tab.close();
+  ok(await p.$eval('.desktop-icon[data-window="wrapped"] img', i => i.naturalWidth > 0), 'Wrapped.exe icon image loads');
+  await p.evaluate(() => window.windowManager.windows.has('wrapped') && window.windowManager.closeWindow('wrapped'));
+  await icon.dblclick(); await p.waitForTimeout(600);
+  ok(await p.evaluate(() => window.windowManager.windows.has('wrapped')), 'icon opens Wrapped.exe as a window');
+  ok((await p.$eval('.window[data-window-id="wrapped"] iframe', f => f.src)).includes('/wrapped/?embed=1'), 'window loads /wrapped/');
+  await p.evaluate(() => window.windowManager.closeWindow('wrapped'));
   await p.click('#start-btn'); await p.waitForTimeout(300);
-  const [tab2] = await Promise.all([ctx.waitForEvent('page'), p.click('.start-menu-item[data-href="wrapped/"]')]);
-  ok(tab2.url().includes('/wrapped/'), 'Start menu → Wrapped.exe opens the page');
-  await tab2.close();
+  await p.click('.start-menu-item[data-window="wrapped"]'); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => window.windowManager.windows.has('wrapped')), 'Start menu → Wrapped.exe opens the window');
+  await p.evaluate(() => window.windowManager.closeWindow('wrapped'));
   // every existing window still opens
   for (const id of ['work', 'archive', 'games', 'paint', 'cv', 'about', 'zeynshat', 'systembuilder', 'illustration', 'showreel', 'terminal']) {
     await p.evaluate(id => window.windowManager.openWindow(id), id); await p.waitForTimeout(400);
@@ -41,7 +42,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : fail++; console.log(
   await m.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' }); await m.waitForTimeout(800);
   await m.evaluate(() => { ['boot-container', 'login-container', 'welcome-container'].forEach(i => document.getElementById(i).classList.add('hidden')); document.getElementById('desktop-container').classList.remove('hidden'); window.desktopManager.initialize(); });
   await m.waitForTimeout(1200);
-  ok(await m.$eval('.desktop-icon[data-href="wrapped/"]', e => e.getBoundingClientRect().width > 0), 'mobile: Wrapped.exe icon rendered');
+  ok(await m.$eval('.desktop-icon[data-window="wrapped"]', e => e.getBoundingClientRect().width > 0), 'mobile: Wrapped.exe icon rendered');
   await m.screenshot({ path: require('os').tmpdir() + '/wrapped-site-mobile.png' });
   await p.screenshot({ path: require('os').tmpdir() + '/wrapped-site-desk.png' });
   console.log(`\n${pass} passed, ${fail} failed`); await b.close();

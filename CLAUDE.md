@@ -6,6 +6,8 @@ Bu dosya, ZeynStudio XP projesinde yapılan tüm değişiklikleri kronolojik ola
 
 ## 📅 3 Aralık 2026 - Wrapped.exe (ZEYN WRAPPED '26)
 
+- **Aralık tanıtımı (aynı gün)**: Wrapped.exe masaüstünde **pencere** olarak açılıyor (iframe `wrapped/?embed=1`). **31 Aralık 2026 23:59'a kadar** ziyaret başına bir kez kendiliğinden açılır, 15 sn geri sayım + "Keep open"; etkileşim sayacı durdurur, × her an kapatır. **1 Ocak 2027'den itibaren** otomatik açılmaz, ikon kalır (`js/main.js` sonu, `END`). `?open=` varken açılmaz; `?wrapped=0` kapatır, `?wrapped=1` zorlar. Test: `wrapped/tools/test-promo.cjs` (19/19).
+
 - **Değişiklik**: `/wrapped/` sayfası eklendi: 13 ekranlık tam ekran hikâye (BIOS → kapak → Level 5 → türler → Hall of Fame → VHS dükkânı → What if → Bug Hunter → envanter → Başka? → Nostalgic Futurist → OS → 2027.exe). Masaüstüne (sağ sütun en üst) ve Başlat menüsüne **Wrapped.exe** eklendi; yeni sekmede açılır.
 - **Yeni dosyalar**: `wrapped/` (index.html, data.js = **tek içerik kaynağı**, art.js, wrapped.js, export.js, wrapped.css, README.md, assets/, tools/). Ayrıntı ve storyboard: `wrapped/README.md`.
 - **Değişen**: `index.html` (ikon + Başlat menüsü öğesi, `main.js?v=3`, `StartMenu.js?v=2`), `js/main.js` (`?open=<pencere>` derin bağlantısı, beyaz liste), `js/StartMenu.js` (`data-action="href"`), `.gitignore` (`!wrapped/assets/**/*.png`, `wrapped/export/`, `wrapped/source/`).

@@ -100,7 +100,8 @@ class WindowManager {
             systembuilder: { width: 880, height: 520 },
             archive: { width: 1000, height: 660 },
             cinema: { width: 1060, height: 720 },
-            cinemaProcess: { width: 920, height: 620 }
+            cinemaProcess: { width: 920, height: 620 },
+            wrapped: { width: 960, height: 640 }
         };
 
         const customSize = windowSizes[windowId] || {};

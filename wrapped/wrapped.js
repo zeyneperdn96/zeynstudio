@@ -730,6 +730,7 @@
         Sound.init();
         if (params.get('static') === '1') document.body.classList.add('static');
         if (params.get('clean') === '1') document.body.classList.add('clean');
+        if (params.get('embed') === '1') { document.body.classList.add('embed'); const hb = $('.hud-brand'); if (hb) { hb.target = '_top'; hb.href = '../'; } $$('#stage a[href^="../"]').forEach(x => { if (!x.target) x.target = '_top'; }); }
         Motion.mq.addEventListener?.('change', () => Motion.apply());
         Motion.apply();
         if (params.get('fmt')) setFormat(params.get('fmt'));

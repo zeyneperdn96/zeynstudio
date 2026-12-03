@@ -258,7 +258,7 @@ document.addEventListener('keydown', (e) => {
 // Deep link from Wrapped.exe (or anywhere): ?open=<windowId> opens that window once the desktop is ready.
 // Only ids in this list are accepted. Boot + login run as usual first.
 (function () {
-    var allowed = ['work', 'archive', 'cinema', 'games', 'paint', 'cv', 'about', 'zeynshat', 'systembuilder', 'illustration', 'showreel'];
+    var allowed = ['wrapped', 'work', 'archive', 'cinema', 'games', 'paint', 'cv', 'about', 'zeynshat', 'systembuilder', 'illustration', 'showreel'];
     var id = new URLSearchParams(location.search).get('open');
     if (!id || allowed.indexOf(id) === -1) return;
     var tries = 0;
@@ -268,5 +268,43 @@ document.addEventListener('keydown', (e) => {
             clearInterval(timer);
             setTimeout(function () { window.windowManager.openWindow(id); }, 400);
         } else if (++tries > 600) clearInterval(timer);   // give up after ~5 minutes
+    }, 500);
+})();
+
+// Wrapped.exe promo: in December 2026 the window opens by itself once per visit.
+// 15-second countdown, then it closes unless the visitor interacts (or presses "Keep open").
+// From 1 January 2027 it no longer auto-opens; the desktop icon stays.
+(function () {
+    var END = new Date(2027, 0, 1, 0, 0, 0);          // local time
+    var params = new URLSearchParams(location.search);
+    if (new Date() >= END && params.get('wrapped') !== '1') return;
+    if (params.get('open') || params.get('wrapped') === '0') return;   // deep links win
+    try { if (sessionStorage.getItem('wrappedShown') === '1' && params.get('wrapped') !== '1') return; } catch (e) {}
+    var tries = 0;
+    var wait = setInterval(function () {
+        var desk = document.getElementById('desktop-container');
+        if (!(desk && !desk.classList.contains('hidden') && window.windowManager)) { if (++tries > 600) clearInterval(wait); return; }
+        clearInterval(wait);
+        setTimeout(function () {
+            var wm = window.windowManager;
+            if (wm.windows.has('wrapped')) return;
+            wm.openWindow('wrapped');
+            try { sessionStorage.setItem('wrappedShown', '1'); } catch (e) {}
+            var data = wm.windows.get('wrapped'); if (!data) return;
+            var el = data.element, label = el.querySelector('.wr-count'), left = 15, stopped = false;
+            var render = function () { label.innerHTML = '<span class="wr-txt">Closes in </span>' + left + 's<button type="button">Keep open</button>'; label.querySelector('button').onclick = stop; };
+            var stop = function () { if (stopped) return; stopped = true; clearInterval(tick); label.textContent = ''; };
+            render();
+            var tick = setInterval(function () {
+                if (!wm.windows.has('wrapped')) { clearInterval(tick); return; }
+                left -= 1;
+                if (left <= 0) { clearInterval(tick); wm.closeWindow('wrapped'); return; }
+                render();
+            }, 1000);
+            // any interaction with the window keeps it open
+            ['pointerdown', 'keydown'].forEach(function (t) { el.addEventListener(t, function (e) { if (!e.target.closest('.win-close')) stop(); }, true); });
+            var frame = el.querySelector('iframe');
+            window.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement === frame) stop(); }, 0); });
+        }, 900);
     }, 500);
 })();
