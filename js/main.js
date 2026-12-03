@@ -254,3 +254,19 @@ document.addEventListener('keydown', (e) => {
         if (buf === 'lab') show();
     });
 })();
+
+// Deep link from Wrapped.exe (or anywhere): ?open=<windowId> opens that window once the desktop is ready.
+// Only ids in this list are accepted. Boot + login run as usual first.
+(function () {
+    var allowed = ['work', 'archive', 'cinema', 'games', 'paint', 'cv', 'about', 'zeynshat', 'systembuilder', 'illustration', 'showreel'];
+    var id = new URLSearchParams(location.search).get('open');
+    if (!id || allowed.indexOf(id) === -1) return;
+    var tries = 0;
+    var timer = setInterval(function () {
+        var desk = document.getElementById('desktop-container');
+        if (desk && !desk.classList.contains('hidden') && window.windowManager) {
+            clearInterval(timer);
+            setTimeout(function () { window.windowManager.openWindow(id); }, 400);
+        } else if (++tries > 600) clearInterval(timer);   // give up after ~5 minutes
+    }, 500);
+})();

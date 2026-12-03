@@ -140,6 +140,9 @@ class StartMenu {
                 const windowId = item.dataset.window;
                 this.windowManager.openWindow(windowId);
                 this.close();
+            } else if (action === 'href') {
+                window.open(item.dataset.href, '_blank', 'noopener');
+                this.close();
             } else if (action === 'link') {
                 const linkType = item.dataset.link;
                 this.handleLink(linkType);

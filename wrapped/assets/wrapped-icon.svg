@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <!-- Wrapped.exe: a gift-wrapped CD in a pixel window -->
+  <rect x="2" y="6" width="60" height="54" fill="#0b0b20"/>
+  <rect x="4" y="8" width="56" height="50" fill="#F5F3E9"/>
+  <rect x="4" y="8" width="56" height="9" fill="#1455F5"/>
+  <rect x="49" y="10" width="8" height="5" fill="#FF77B0"/>
+  <rect x="7" y="11" width="16" height="3" fill="#C7A6FF"/>
+  <circle cx="32" cy="38" r="16" fill="#C7A6FF"/>
+  <path d="M32 22 A16 16 0 0 1 48 38 L32 38Z" fill="#FFF16B"/>
+  <path d="M32 38 L48 38 A16 16 0 0 1 32 54Z" fill="#82CE25"/>
+  <path d="M32 38 L32 54 A16 16 0 0 1 16 38Z" fill="#FF77B0"/>
+  <circle cx="32" cy="38" r="5" fill="#F5F3E9"/><circle cx="32" cy="38" r="2" fill="#0b0b20"/>
+  <rect x="30" y="17" width="4" height="41" fill="#1455F5"/>
+  <rect x="4" y="36" width="56" height="4" fill="#1455F5"/>
+  <path d="M32 26 L24 19 L22 24 Z M32 26 L40 19 L42 24 Z" fill="#FF77B0"/>
+</svg>

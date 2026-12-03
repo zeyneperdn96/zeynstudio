@@ -4,6 +4,24 @@ Bu dosya, ZeynStudio XP projesinde yapılan tüm değişiklikleri kronolojik ola
 
 ---
 
+## 📅 3 Aralık 2026 - Wrapped.exe (ZEYN WRAPPED '26)
+
+- **Değişiklik**: `/wrapped/` sayfası eklendi: 13 ekranlık tam ekran hikâye (BIOS → kapak → Level 5 → türler → Hall of Fame → VHS dükkânı → What if → Bug Hunter → envanter → Başka? → Nostalgic Futurist → OS → 2027.exe). Masaüstüne (sağ sütun en üst) ve Başlat menüsüne **Wrapped.exe** eklendi; yeni sekmede açılır.
+- **Yeni dosyalar**: `wrapped/` (index.html, data.js = **tek içerik kaynağı**, art.js, wrapped.js, export.js, wrapped.css, README.md, assets/, tools/). Ayrıntı ve storyboard: `wrapped/README.md`.
+- **Değişen**: `index.html` (ikon + Başlat menüsü öğesi, `main.js?v=3`, `StartMenu.js?v=2`), `js/main.js` (`?open=<pencere>` derin bağlantısı, beyaz liste), `js/StartMenu.js` (`data-action="href"`), `.gitignore` (`!wrapped/assets/**/*.png`, `wrapped/export/`, `wrapped/source/`).
+- **Kurallar**: sahte istatistik yok (yalnız 124 AI Visual ve 6 film, kaynakları data.js'te); veri kesim tarihi `meta.cutoff`; ses varsayılan kapalı; reduced motion; export'ta HUD asla görünmez.
+- **Export**: tarayıcıda PNG / ZIP / PDF carousel / Reel kayıt modu (1080×1350, 1080×1920, 1200×630); toplu: `node wrapped/tools/export.cjs`.
+- **Doğrulama**: Playwright + sistem Chrome. Wrapped 61/61, ana site regresyonu 19/19; 3 formatta güvenli alan ölçümü temiz.
+- **v2 (aynı gün, Zeynep'in güncellemesi)**: 18 ekran. Gerçek işler kahraman: Game Library (Ninja Path, Maneki, LOVE.exe, Designer Quest, Solitaire, Games.exe), Character Lab (Aiko: konsept → Meshy AI 3D → Blender → Mixamo koşu → sprite → Three.js; AI adımları etiketli), Endüstriyel sergi (8 ürün + 6 adet 2026 Blender objesi), "I Didn't Just Use Tools. I Built Them." (Mood Battery Studio, Invitation Studio, TwoFold, Pusula, Zeyn Cinema, Archive.exe), Creative Universe. Kapak/Level/Hall/Envanter/Kişilik/2027 Zeynep'in 6 mockup'ına göre. GTA tamamen çıkarıldı. Proje manifesti: `wrapped/PROJECTS.md`. Referans sayfalar `wrapped/source/` (git-ignored) → `assets/kit/` 63 dilim. Gerçek görseller `assets/work/` (69 dosya, 4.6 MB). Testler 72/72 + site 19/19.
+- **v3 final polish (aynı gün)**:
+  - 9 gerçek oyun/araç kaydı (Playwright → Blender H.264, `assets/work/video/`, 6.7 MB).
+  - Aiko 36 karelik Blender turntable'ı (sürüklenebilir).
+  - Sergi büyük render sırası, Tools uygulama açılışı + video, sinemada film kareleri.
+  - Universe = gerçek işlerden eğimli duvar + Aiko; `og.png` ve `social-cover.png` buradan.
+  - Lazy yükleme (ilk açılış ~3.3 MB), telefonda 11 px alt sınır, geçişler kısaltıldı.
+  - Testler 81/81 + site 19/19, 107 iç yol 200.
+- **Açık**: Paxie görseli yok (gizli); GTA Istanbul filmi yok ("On order" kaseti). Referans görseller diske kaydedilince `tools/slice_kit.py` ile dilimlenecek; o zamana kadar koddan çizilmiş SVG'ler kullanılıyor. Ninja Path görüntüsü özel repodan alındı, bağlantısı yok.
+
 ## 📅 2 Aralık 2026 - Kartvizit QR sayfası (`/connect/`)
 
 - **Değişiklik**: `connect/index.html` eklendi: kartvizitteki QR'ın açtığı tek sayfalık, mobil öncelikli bağlantılar ekranı (Connect.exe XP penceresi, kartla aynı piksel bilgisayar, Jersey 10 + Nunito).

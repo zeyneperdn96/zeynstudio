@@ -10,3 +10,8 @@ node_modules/
 package-lock.json
 package.json
 nul
+
+# Wrapped.exe
+!wrapped/assets/**/*.png
+wrapped/export/files/png/
+wrapped/source/

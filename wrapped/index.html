@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ZEYN WRAPPED ’26 · Wrapped.exe</title>
+    <meta name="description" content="Zeyn Wrapped 2026: a year of product design, UI/UX, industrial design, AI films and creative code by Zeynep Erden, replayed inside Zeyn XP.">
+    <meta name="theme-color" content="#1455F5">
+    <meta property="og:title" content="ZEYN WRAPPED ’26: A year outside the default settings">
+    <meta property="og:description" content="Multidisciplinary Designer & Creative Technologist. Replay the year: AI films, an OS portfolio, games and a lot of final_final.fig.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zeynstudio.com/wrapped/">
+    <meta property="og:image" content="https://zeynstudio.com/wrapped/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/wrapped-icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="wrapped.css?v=11">
+</head>
+<body>
+    <a class="skip" href="#controls">Skip to controls</a>
+
+    <div id="viewport">
+        <div id="frame">
+            <main id="stage" aria-roledescription="story" aria-label="Zeyn Wrapped 2026"></main>
+
+            <!-- HUD (never exported) -->
+            <div class="hud no-export" id="hud">
+                <div class="bars" id="bars" aria-hidden="true"></div>
+                <div class="hud-top">
+                    <a class="hud-brand" href="../" title="Back to Zeyn XP">
+                        <img src="assets/wrapped-icon.svg" alt=""><span>Wrapped.exe</span>
+                    </a>
+                    <div class="hud-tools" id="controls">
+                        <button class="tool" id="btn-sound" aria-pressed="false" title="Sound (M)"><span class="ico">♪</span><span class="lbl">Sound off</span></button>
+                        <button class="tool" id="btn-motion" aria-pressed="false" title="Reduce motion"><span class="ico">≋</span><span class="lbl">Motion on</span></button>
+                        <button class="tool" id="btn-export" title="Export for social (E)"><span class="ico">⇩</span><span class="lbl">Export</span></button>
+                    </div>
+                </div>
+                <div class="hud-bottom">
+                    <button class="nav prev" id="btn-prev" aria-label="Previous screen">◀</button>
+                    <div class="counter" id="counter" aria-live="polite">01 / 13</div>
+                    <button class="nav next" id="btn-next" aria-label="Next screen">▶</button>
+                </div>
+                <div class="hint" id="hint">← → keys · swipe on mobile</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VCR player for Zeyn Video tapes -->
+    <div class="vcr no-export" id="vcr" role="dialog" aria-modal="true" aria-labelledby="vcr-title" hidden>
+        <div class="vcr-tv">
+            <div class="vcr-screen">
+                <video id="vcr-video" playsinline controls preload="none"></video>
+                <div class="vcr-osd" id="vcr-osd">▶ PLAY</div>
+            </div>
+            <div class="vcr-deck">
+                <span class="vcr-led"></span>
+                <strong id="vcr-title">TAPE</strong>
+                <span id="vcr-note" class="vcr-note"></span>
+                <button class="vcr-eject" id="vcr-close">⏏ EJECT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export studio -->
+    <aside class="studio no-export" id="studio" aria-label="Export studio" hidden>
+        <div class="studio-win">
+            <div class="studio-title"><span>Export.exe · Social Studio</span><button id="studio-close" aria-label="Close export">✕</button></div>
+            <div class="studio-body">
+                <fieldset>
+                    <legend>Format</legend>
+                    <div class="fmt-list" id="fmt-list"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>Screens</legend>
+                    <label><input type="radio" name="scope" value="current" checked> Current screen</label>
+                    <label><input type="radio" name="scope" value="all"> All screens</label>
+                    <label class="chk"><input type="checkbox" id="opt-guides"> Show safe-area guides (preview only)</label>
+                </fieldset>
+                <div class="studio-actions">
+                    <button id="exp-png">Download PNG</button>
+                    <button id="exp-pdf">Download PDF carousel</button>
+                    <button id="exp-rec" title="Plays every screen in the chosen size with no UI. Record your screen for Reels">Reel mode (record)</button>
+                </div>
+                <p class="studio-status" id="studio-status" role="status"></p>
+                <p class="studio-note">Navigation and these controls are never exported. Text is kept inside the format's safe area.</p>
+            </div>
+        </div>
+    </aside>
+
+    <script src="assets/kit/manifest.js?v=3"></script>
+    <script src="data.js?v=9"></script>
+    <script src="art.js?v=3"></script>
+    <script src="wrapped.js?v=8"></script>
+    <script src="export.js?v=7"></script>
+</body>
+</html>
