@@ -101,7 +101,7 @@ class WindowManager {
             archive: { width: 1000, height: 660 },
             cinema: { width: 1060, height: 720 },
             cinemaProcess: { width: 920, height: 620 },
-            wrapped: { width: 960, height: 640 }
+            wrapped: { width: 760, height: 500 }
         };
 
         const customSize = windowSizes[windowId] || {};
@@ -113,6 +113,12 @@ class WindowManager {
             height: options.height || customSize.height || 500
         };
 
+        if (windowId === 'wrapped') {   // centred, never covering the whole desktop
+            defaultPos.width = Math.min(defaultPos.width, window.innerWidth - 120);
+            defaultPos.height = Math.min(defaultPos.height, window.innerHeight - 140);
+            defaultPos.left = Math.max(10, Math.round((window.innerWidth - defaultPos.width) / 2));
+            defaultPos.top = Math.max(10, Math.round((window.innerHeight - 40 - defaultPos.height) / 2));
+        }
         windowEl.style.top = `${defaultPos.top}px`;
         windowEl.style.left = `${defaultPos.left}px`;
         windowEl.style.width = `${defaultPos.width}px`;

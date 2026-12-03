@@ -1254,3 +1254,22 @@ body.guides [data-fmt] .slide.is-active::after { content: ''; position: absolute
 .studio-note { margin: 0; font-size: 11px; opacity: .7; }
 body.modal #hud { visibility: hidden; }
 body.previewing .hud { display: none; }
+
+/* inside the Zeyn XP window: everything readable within ~1 s */
+body.embed .slide.is-active, body.embed .slide.is-active * { animation-delay: 0s !important; }
+body.embed .slide.is-active[data-trans] { animation-duration: .25s !important; }
+body.embed .s-cover .slide-anim, body.embed .s-cover .logo span, body.embed .s-cover .cv-win, body.embed .s-cover .cv-cta, body.embed .s-cover .cover-sub span { animation-duration: .4s !important; }
+body.embed .hint { display: none; }
+/* small Zeyn XP window: lighter cover so nothing is clipped */
+body.embed .cv-windows .cv-win:nth-child(n+4) { display: none; }
+@container s (aspect-ratio < 1) {
+    body.embed .cover-stage { display: none; }
+    body.embed .cover-grid { grid-template-rows: auto auto auto auto auto; align-content: start; row-gap: 3cqh; }
+}
+@container s (aspect-ratio < 1) {
+    body.embed .cover-grid .kicker { display: none; }
+    body.embed .cv-windows .cv-win:nth-child(n+3) { display: none; }
+    body.embed .cover-grid { row-gap: 2.4cqh; }
+    body.embed .cover-grid .logo { --l1: 21cqw; --l2: 16cqw; --l3: 16cqw; }
+}
+@container s (aspect-ratio < 1) { body.embed .cv-cta { display: none; } }

@@ -41,10 +41,13 @@
     <link rel="stylesheet" href="css/archive-gallery.css?v=23" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/zeyn-cinema.css?v=2" media="print" onload="this.media='all'">
     <style>
-        .wr-count{margin-left:auto;margin-right:8px;font:12px Tahoma,sans-serif;color:#fff;opacity:.9;white-space:nowrap}
+        .wr-count{margin-left:auto;margin-right:8px;padding-left:8px;font:12px Tahoma,sans-serif;color:#fff;opacity:.9;white-space:nowrap}
         .wr-count button{font:inherit;color:#0b0b20;background:#FFF16B;border:1px solid #0a246a;border-radius:3px;padding:1px 6px;margin-left:6px;cursor:pointer}
-        .wr-bar{display:flex;justify-content:flex-end;padding:4px 8px;background:#ece9d8;border-top:1px solid #aca899}
-        .wr-bar a{font:12px Tahoma,sans-serif;color:#0a246a}
+        .wr-veil{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(90% 60% at 50% 0%,#3b72ff,#1455F5 45%,#0a2a9a);color:#F5F3E9;font:900 28px Arial Black,Tahoma,sans-serif;text-align:center;padding:16px}
+        .wr-veil span{font:13px Tahoma,sans-serif;opacity:.85}
+        @media (max-width:768px){
+          .windows-container .window[data-window-id="wrapped"]:not(.maximized){width:calc(100vw - 28px)!important;max-width:calc(100vw - 28px)!important;height:min(560px,calc(var(--vh,1vh)*62))!important;max-height:calc(var(--vh,1vh)*62)!important;left:14px!important;top:calc(var(--vh,1vh)*12)!important;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+        }
         @media (max-width:600px){.wr-count .wr-txt{display:none}.window[data-window-id="wrapped"] .window-title{font-size:0}.window[data-window-id="wrapped"] .window-title img{margin-right:4px}.window[data-window-id="wrapped"] .window-title::after{content:'Wrapped.exe';font-size:13px}}
     </style>
 </head>
@@ -361,9 +364,9 @@
     <script src="js/CinemaData.js?v=1"></script>
     <script src="js/ZeynCinema.js?v=2"></script>
     <script src="js/SystemBuilder.js?v=2"></script>
-    <script src="js/WindowTemplates.js?v=4"></script>
+    <script src="js/WindowTemplates.js?v=6"></script>
     <script src="js/BootSequence.js?v=2"></script>
-    <script src="js/WindowManager.js?v=3"></script>
+    <script src="js/WindowManager.js?v=4"></script>
     <script src="js/StartMenu.js?v=3"></script>
     <script src="js/MediaPlayer.js"></script>
     <script src="js/Terminal.js"></script>

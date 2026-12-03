@@ -737,7 +737,8 @@
         addEventListener('resize', fit);
         bindInput();
         const h = parseInt(location.hash.slice(1), 10), s = parseInt(params.get('s'), 10);
-        W.go((s || h || 1) - 1, { instant: true, silent: true });
+        const embedStart = params.get('embed') === '1' && !s && !h ? W.ids.indexOf('cover') + 1 : 0;
+        W.go((s || h || embedStart || 1) - 1, { instant: true, silent: true });
         if (params.get('autoplay')) W.autoplay(parseFloat(params.get('autoplay')) || 4);
         // hide the key hint after the first move
         setTimeout(() => $('#hint') && $('#hint').classList.add('gone'), 6000);

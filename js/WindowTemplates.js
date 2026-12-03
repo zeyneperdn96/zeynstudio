@@ -56,9 +56,9 @@ const WindowTemplates = {
                 <button class="win-btn win-close" data-action="close">\u00d7</button>
             </div>
         </div>
-        <div class="window-content" style="padding:0;overflow:hidden;display:flex;flex-direction:column;flex:1;background:#0b0b20">
-            <iframe data-src="wrapped/?embed=1" title="ZEYN WRAPPED \u201926" allow="autoplay; fullscreen" style="flex:1;width:100%;height:100%;border:0;background:#0b0b20"></iframe>
-            <div class="wr-bar"><a href="wrapped/" target="_blank" rel="noopener">Open full screen \u2197</a></div>
+        <div class="window-content" style="position:relative;padding:0;overflow:hidden;display:flex;flex-direction:column;flex:1;background:#1455F5">
+            <div class="wr-veil"><b>ZEYN WRAPPED \u201926</b><span>Loading your year\u2026</span></div>
+            <iframe data-src="wrapped/?embed=1" title="ZEYN WRAPPED \u201926" allow="autoplay" onload="var v=this.parentNode.querySelector('.wr-veil');if(v)v.remove()" style="flex:1;width:100%;height:100%;border:0;background:#0b0b20"></iframe>
         </div>
     `,
 
